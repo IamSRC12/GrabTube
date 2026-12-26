@@ -1,0 +1,50 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - DOWNLOAD_DIR=/data/downloads
+      - SECRET_KEY=${SECRET_KEY:-change-me-in-prod}
+      - MAX_URLS_PER_BATCH=${MAX_URLS_PER_BATCH:-25}
+      - RATE_LIMIT_PER_MINUTE=${RATE_LIMIT_PER_MINUTE:-60}
+      - DEFAULT_CONCURRENCY=${DEFAULT_CONCURRENCY:-3}
+      - GRABTUBE_DATA_DIR=/data/app
+    volumes:
+      - grabtube-data:/data
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  worker:
+    build: ./backend
+    command: ["python", "-m", "app.cleanup_worker"]
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - DOWNLOAD_DIR=/data/downloads
+      - FILE_TTL_HOURS=${FILE_TTL_HOURS:-2}
+      - GRABTUBE_DATA_DIR=/data/app
+    volumes:
+      - grabtube-data:/data
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - grabtube-redis:/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  grabtube-data:
+  grabtube-redis:

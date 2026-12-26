@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html.light { color-scheme: light; }
+
+body {
+  background: #140807;
+  color: #fff6ea;
+  background-image: radial-gradient(1100px 500px at 50% -10%, rgba(255, 77, 61, 0.16), transparent 60%),
+    radial-gradient(800px 420px at 85% 10%, rgba(232, 184, 74, 0.1), transparent 60%);
+  background-attachment: fixed;
+}
+html.light body {
+  background: #faf5ec;
+  color: #2a140f;
+  background-image: radial-gradient(1100px 500px at 50% -10%, rgba(183, 28, 18, 0.1), transparent 60%),
+    radial-gradient(800px 420px at 85% 10%, rgba(154, 107, 31, 0.12), transparent 60%);
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-white/10 bg-white/[0.04] shadow-card;
+  }
+  html.light .card { @apply border-black/10 bg-white shadow-md; }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-xl bg-ember px-5 py-3 font-semibold text-white shadow-card hover:bg-emberdark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-1.5 rounded-xl border border-white/10 px-3 py-2 text-sm hover:border-gold/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold;
+  }
+  html.light .btn-ghost { @apply border-black/15; }
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-black/40 p-3 text-sm placeholder:text-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold;
+  }
+  html.light .field { @apply border-black/15 bg-white text-black placeholder:text-black/40; }
+  .progress-track { @apply h-2 w-full overflow-hidden rounded-full bg-white/10; }
+  html.light .progress-track { @apply bg-black/10; }
+  .progress-fill { @apply h-full rounded-full bg-gradient-to-r from-emberdark via-ember to-gold transition-[width] duration-500; }
+  .progress-fill.done { @apply from-green-700 to-green-400; }
+  .progress-fill.retry { @apply from-amber-700 to-amber-400; }
+  .progress-fill.fail { @apply from-red-800 to-red-500; }
+}
+
+*:focus-visible { outline: 2px solid #e8b84a; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+.skeleton { @apply animate-pulse rounded-xl bg-white/10; }
+html.light .skeleton { @apply bg-black/10; }

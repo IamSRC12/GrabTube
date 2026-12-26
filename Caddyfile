@@ -1,0 +1,7 @@
+# Alternative front door (use instead of the nginx-based frontend service):
+#   caddy run --config Caddyfile --adapter caddyfile
+:8080 {
+  handle /api/* { reverse_proxy 127.0.0.1:8000 }
+  handle /ws/* { reverse_proxy 127.0.0.1:8000 }
+  handle { root * ./frontend/dist; try_files {path} /index.html; file_server }
+}

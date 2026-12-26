@@ -1,0 +1,112 @@
+/* frontend/src/styles/theme.css */
+:root {
+  color-scheme: dark;
+
+  --bg:            #0b0e14;
+  --bg-elev:       #121721;
+  --bg-elev-2:     #182030;
+  --bg-hover:      #1d2637;
+  --border:        #263041;
+  --border-strong: #35425a;
+
+  --text:          #e6eaf2;
+  --text-dim:      #9aa6bd;
+  --text-faint:    #6b7689;
+
+  --accent:        #4f8cff;
+  --accent-hover:  #6a9dff;
+  --accent-fg:     #ffffff;
+
+  --ok:            #34d399;
+  --warn:          #fbbf24;
+  --err:           #f87171;
+
+  --radius:   10px;
+  --radius-sm: 6px;
+  --radius-lg: 14px;
+
+  --shadow-1: 0 1px 2px rgba(0,0,0,.35);
+  --shadow-2: 0 8px 28px rgba(0,0,0,.45);
+
+  --dur: 140ms;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+
+  --font: ui-sans-serif, system-ui, "Segoe UI Variable Text", "Segoe UI",
+          Roboto, Inter, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7fa;      --bg-elev: #ffffff;   --bg-elev-2: #f0f2f7;
+  --bg-hover: #e9edf5; --border: #dde2ec;   --border-strong: #c3ccdb;
+  --text: #121722;     --text-dim: #5a6578; --text-faint: #8a93a5;
+  --shadow-2: 0 8px 28px rgba(16,24,40,.12);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+input, textarea, [data-selectable] { user-select: text; }
+
+/* Frameless desktop window: make the top strip draggable.
+   Add data-titlebar to your header element. */
+[data-titlebar] { -webkit-app-region: drag; app-region: drag; }
+[data-titlebar] button,
+[data-titlebar] input,
+[data-titlebar] a { -webkit-app-region: no-drag; app-region: no-drag; }
+
+/* Visible focus only for keyboard users */
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text-faint); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+/* ---------- shared utility classes used by ui.tsx ---------- */
+.gt-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.gt-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.gt-tnum { font-variant-numeric: tabular-nums; }
+
+@keyframes gt-spin { to { transform: rotate(360deg); } }
+@keyframes gt-indeterminate {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+@keyframes gt-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes gt-toast-in {
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
