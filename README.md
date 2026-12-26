@@ -51,6 +51,20 @@ Services: `api` (:8000), `worker` (2h file-purge loop), `redis` (10-min probe
 cache), `frontend` (:8080, nginx serves the built UI and proxies /api + /ws).
 Prefer Caddy? See `Caddyfile`.
 
+
+## Optional: Groq API Key (AI Link Extraction)
+
+GrabTube includes an **AI extract** box (`POST /api/extract-urls`) that pulls clean video URLs out of messy text (emails, chats, docs). To enable LLM-powered extraction, add your Groq API key to `.env`:
+
+```env
+GROQ_API_KEY=gsk_your_key_here
+GROQ_MODEL=llama-3.1-8b-instant
+```
+
+- Get a key from the [Groq Console](https://console.groq.com/keys).
+- **Optional:** Core downloading works without a Groq key; leaving `GROQ_API_KEY` empty disables only the AI-powered extraction step.
+- Never commit your `.env` file (it is already listed in `.gitignore`).
+
 ## API
 
 | Method | Route | Notes |
