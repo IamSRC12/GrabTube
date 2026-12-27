@@ -6,9 +6,13 @@ else yt-dlp supports) by pasting links straight into the box — no extra steps.
 Dark-red + gold UI, FastAPI + yt-dlp backend, React 18 + TS frontend.
 
 
-## Preview
+## Screenshots
 
-![GrabTube UI Preview](assets/preview.png)
+![GrabTube Downloader UI](assets/preview.png)
+
+| Audio Mode (MP3 / Clip) | Settings & Cookies Panel |
+| :---: | :---: |
+| ![GrabTube Audio Mode](assets/preview-audio-mode.png) | ![GrabTube Settings](assets/preview-settings.png) |
 
 ## Prerequisites
 
