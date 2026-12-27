@@ -3,8 +3,12 @@
 !include "WinMessages.nsh"
 !include "LogicLib.nsh"
 
+!ifndef APP_VERSION
+!define APP_VERSION "1.0.0"
+!endif
+
 Name "GrabTube"
-OutFile "GrabTube_Setup.exe"
+OutFile "GrabTube-Setup-${APP_VERSION}.exe"
 InstallDir "$LOCALAPPDATA\GrabTube"
 InstallDirRegKey HKCU "Software\GrabTube" "InstallDir"
 RequestExecutionLevel user
@@ -15,7 +19,7 @@ ShowInstDetails show
 ; !define MUI_UNICON "assets\icon.ico"
 
 !insertmacro MUI_PAGE_WELCOME
-!insertmacro MUI_PAGE_LICENSE "LICENSE.txt"
+!insertmacro MUI_PAGE_LICENSE "LICENSE"
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
@@ -36,7 +40,7 @@ Section "MainSection" SEC01
     WriteRegStr HKCU "Software\GrabTube" "InstallDir" "$INSTDIR"
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\GrabTube" "DisplayName" "GrabTube"
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\GrabTube" "UninstallString" "$INSTDIR\Uninstall.exe"
-    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\GrabTube" "DisplayVersion" "1.0.0"
+    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\GrabTube" "DisplayVersion" "${APP_VERSION}"
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\GrabTube" "Publisher" "GrabTube"
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\GrabTube" "DisplayIcon" "$INSTDIR\GrabTube.exe"
 
